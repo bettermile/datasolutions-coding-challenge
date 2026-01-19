@@ -1,4 +1,4 @@
-rootProject.name = "backoffice-backend-challenge"
+rootProject.name = "datasolutions-backend-challenge"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 

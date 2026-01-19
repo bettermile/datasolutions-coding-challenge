@@ -45,22 +45,33 @@ configure(subprojects) {
                 exceptionFormat = TestExceptionFormat.FULL
                 events("passed", "skipped", "failed")
 
-                addTestListener(object : TestListener {
-                    override fun beforeSuite(suite: TestDescriptor) {}
-                    override fun beforeTest(testDescriptor: TestDescriptor) {}
-                    override fun afterTest(testDescriptor: TestDescriptor, result: TestResult) {}
-                    override fun afterSuite(suite: TestDescriptor, result: TestResult) {
-                        if (suite.parent == null) {
-                            println(
-                                "\n${result.resultType}: ${result.testCount} tests, " +
-                                    "${result.successfulTestCount} passed, " +
-                                    "${result.failedTestCount} failed, " +
-                                    "${result.skippedTestCount} skipped " +
-                                    "in ${(result.endTime - result.startTime).toFloat() / 1000}s"
-                            )
+                addTestListener(
+                    object : TestListener {
+                        override fun beforeSuite(suite: TestDescriptor) {}
+
+                        override fun beforeTest(testDescriptor: TestDescriptor) {}
+
+                        override fun afterTest(
+                            testDescriptor: TestDescriptor,
+                            result: TestResult,
+                        ) {}
+
+                        override fun afterSuite(
+                            suite: TestDescriptor,
+                            result: TestResult,
+                        ) {
+                            if (suite.parent == null) {
+                                println(
+                                    "\n${result.resultType}: ${result.testCount} tests, " +
+                                        "${result.successfulTestCount} passed, " +
+                                        "${result.failedTestCount} failed, " +
+                                        "${result.skippedTestCount} skipped " +
+                                        "in ${(result.endTime - result.startTime).toFloat() / 1000}s",
+                                )
+                            }
                         }
-                    }
-                })
+                    },
+                )
             }
         }
 

@@ -1,4 +1,4 @@
-Back Office Coding Challenge
+Data Solutions Coding Challenge
 ============================
 
 Installation
